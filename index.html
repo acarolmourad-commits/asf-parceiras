@@ -140,16 +140,16 @@ details p{margin-top:.4rem;font-size:.9rem;color:#555}
 
 <div class="card"><h2>❓ Perguntas frequentes</h2>
 <details><summary>Preciso ter prancha própria?</summary><p>Não! Muitas parceiras combinam de revezar ou alugar perto da praia. Combine com sua dupla antes de sair.</p></details>
-<details><summary>Por que surfar acompanhada?</summary><p>Segurança em primeiro lugar: correntezas, cansaço e imprevistos ficam muito mais fáceis com alguém por perto. Veja o <a href="https://acarolmourad-commits.github.io/asf-seguranca/">ASF Segurança</a>.</p></details>
-<details><summary>Como ganho XP?</summary><p>Entrar na lista (+10), confirmar sessão (+5), completar o checklist (+5). Seu XP aparece no <a href="https://acarolmourad-commits.github.io/asf-ranking/">ASF Ranking</a>.</p></details>
-<details><summary>Minha praia não está na lista. E agora?</summary><p>Adicione-se mesmo assim escolhendo a praia mais próxima e peça para incluirmos a sua na <a href="https://acarolmourad-commits.github.io/asf-comunidade/">Comunidade</a>.</p></details>
+<details><summary>Por que surfar acompanhada?</summary><p>Segurança em primeiro lugar: correntezas, cansaço e imprevistos ficam muito mais fáceis com alguém por perto. Veja o <a href="https://seguranca.asf.surf/">ASF Segurança</a>.</p></details>
+<details><summary>Como ganho XP?</summary><p>Entrar na lista (+10), confirmar sessão (+5), completar o checklist (+5). Seu XP aparece no <a href="https://ranking.asf.surf/">ASF Ranking</a>.</p></details>
+<details><summary>Minha praia não está na lista. E agora?</summary><p>Adicione-se mesmo assim escolhendo a praia mais próxima e peça para incluirmos a sua na <a href="https://comunidade.asf.surf/">Comunidade</a>.</p></details>
 </div>
 
-<div class="card"><p>Nunca surfe sozinha — veja <a href='https://acarolmourad-commits.github.io/asf-seguranca/'>ASF Segurança</a>. Vai de carona? <a href='https://acarolmourad-commits.github.io/asf-carona/'>ASF Carona</a>.</p></div>
-<div class="card"><h2>🌐 Ecossistema ASF</h2><p>Este app faz parte da constelação ASF — Associação de Surf Feminino. Ganhe XP aqui e veja seu progresso no <a href="https://acarolmourad-commits.github.io/asf-ranking/">ASF Ranking</a>.</p></div>
+<div class="card"><p>Nunca surfe sozinha — veja <a href='https://seguranca.asf.surf/'>ASF Segurança</a>. Vai de carona? <a href='https://carona.asf.surf/'>ASF Carona</a>.</p></div>
+<div class="card"><h2>🌐 Ecossistema ASF</h2><p>Este app faz parte da constelação ASF — Associação de Surf Feminino. Ganhe XP aqui e veja seu progresso no <a href="https://ranking.asf.surf/">ASF Ranking</a>.</p></div>
 </main>
 <div class="xp" role="status">⭐ XP: <span id="xp">0</span></div>
-<footer>ASF — Associação de Surf Feminino · Feito com 🌊 e 💜 · <a href="https://acarolmourad-commits.github.io/">hub</a></footer>
+<footer>ASF — Associação de Surf Feminino · Feito com 🌊 e 💜 · <a href="https://asf.surf/">hub</a></footer>
 <script>
 const XP=()=>parseInt(localStorage.getItem('asf_xp')||'0');
 function addXP(n){localStorage.setItem('asf_xp',XP()+n);document.getElementById('xp').textContent=XP();}
@@ -173,7 +173,7 @@ document.getElementById('barra').style.width=(ok/boxes.length*100)+'%';
 if(ok===boxes.length&&!checkFeito){checkFeito=true;localStorage.setItem('asf_check','1');addXP(5);document.getElementById('checkMsg').textContent='Checklist completo! +5 XP 🎉';}};
 filtra();renderSess();
 </script>
-<footer style="text-align:center;padding:18px 12px;font-size:12px;color:#567;background:transparent">ASF — Associação de Surf Feminino · <a href="https://acarolmourad-commits.github.io/asf-app/privacidade.html" style="color:#00A8CC">Privacidade</a> · <a href="https://acarolmourad-commits.github.io/asf-app/cookies.html" style="color:#00A8CC">Cookies</a> · <a href="https://acarolmourad-commits.github.io/asf-app/termos-de-uso.html" style="color:#00A8CC">Termos</a></footer>
+<footer style="text-align:center;padding:18px 12px;font-size:12px;color:#567;background:transparent">ASF — Associação de Surf Feminino · <a href="https://asf.surf/privacidade.html" style="color:#00A8CC">Privacidade</a> · <a href="https://asf.surf/cookies.html" style="color:#00A8CC">Cookies</a> · <a href="https://asf.surf/termos-de-uso.html" style="color:#00A8CC">Termos</a></footer>
 <script src="https://acarolmourad-commits.github.io/asf-app/asf-network.js" defer></script>
 </body>
 </html>
