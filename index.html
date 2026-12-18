@@ -53,6 +53,14 @@ summary{cursor:pointer;font-weight:600;color:var(--roxo)}
 details p{margin-top:.4rem;font-size:.9rem;color:#555}
 .progresso{height:8px;background:#eee;border-radius:6px;overflow:hidden;margin-top:.5rem}
 .progresso div{height:100%;background:linear-gradient(90deg,var(--rosa),var(--roxo));width:0;transition:width .3s}
+#parcerias-oficiais .official-languages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem;margin:.75rem 0}
+#parcerias-oficiais .official-language{min-width:0;padding:.85rem;border:1px solid var(--asf-line,#dce8ed);border-radius:.75rem}
+#parcerias-oficiais .official-language h3{color:var(--asf-ink,#103347);font-size:1rem;margin-bottom:.35rem}
+#parcerias-oficiais .official-language ul{list-style:none;display:grid;gap:.45rem;margin:.65rem 0 0;padding:0}
+#parcerias-oficiais .official-language a{display:flex;align-items:center;min-height:44px;padding:.55rem .7rem;border-radius:.55rem;background:var(--asf-primary-soft,#e8f5f7);color:var(--asf-primary-dark,#005e70);text-decoration:underline;text-underline-offset:.2em;font-weight:600}
+#parcerias-oficiais .official-language a:hover{text-decoration-thickness:2px}
+#parcerias-oficiais .official-contact a{color:var(--asf-primary-dark,#005e70);overflow-wrap:anywhere}
+@media(max-width:620px){#parcerias-oficiais .official-languages{grid-template-columns:minmax(0,1fr)}}
 </style>
 <meta property="og:image" content="https://acarolmourad-commits.github.io/thumbnails/asf-parceiras.jpg">
 <meta property="og:image:width" content="1200">
@@ -84,36 +92,28 @@ details p{margin-top:.4rem;font-size:.9rem;color:#555}
 </div></div>
 
 
-<div class="card"><h2>🎁 Parceiros &amp; Benefícios oficiais</h2>
-<p style="font-size:.85rem;color:#555;margin-bottom:.8rem">Parcerias confirmadas da ASF — mostre sua carteirinha digital ou use os contatos oficiais abaixo.</p>
-
-<div class="parceira"><div class="avatar">VB</div><div>
-<b>Pousada Villa Blu</b> <span class="badge" style="background:#e0f7fa;border-color:#b2ebf2;color:#00838f">5% OFF · cupom ASF5OFF</span><br>
-<small>🏨 Hospedagem · Maresias/SP · válido em qualquer data, reservas a partir de 2 diárias, exclusivo no <a href="https://www.villablumaresias.com.br" target="_blank" rel="noopener">site oficial</a> ou <a href="https://hbook.hsystem.com.br/Booking?companyId=5b9fe035c19a3b23905dd42f" target="_blank" rel="noopener">motor de reservas</a></small>
-</div></div>
-
-<div class="parceira"><div class="avatar">ST</div><div>
-<b>Surferinhas Surf Trip</b> <span class="badge">Surf trips</span><br>
-<small>🌊 Viagens de surf para mulheres · Fale com a Pâmela: <a href="https://wa.me/message/KSTQPYOA6NIFC1" target="_blank" rel="noopener">WhatsApp</a></small>
-</div></div>
-
-<div class="parceira"><div class="avatar">TP</div><div>
-<b>TPM — Todas Para o Mar</b> <span class="badge">ONG parceira</span><br>
-<small>💜 Baía de Maracaípe · Ipojuca/PE · <a href="mailto:coletivo@todasparaomar.org">coletivo@todasparaomar.org</a> · <a href="https://wa.me/5581995486539" target="_blank" rel="noopener">WhatsApp (81) 99548-6539</a></small>
-</div></div>
-
-<div class="parceira"><div class="avatar">SM</div><div>
-<b>Surfside Maresias</b> <span class="badge">Aulas &amp; trips</span><br>
-<small>🏄‍♀️ Maresias/SP · Fale com o Adilson: <a href="https://wa.me/5511974371974" target="_blank" rel="noopener">WhatsApp (11) 97437-1974</a></small>
-</div></div>
-
-<div class="parceira" style="border-bottom:none"><div class="avatar">C10</div><div>
-<b>Carve 1080 Graus</b> <span class="badge">Escola de surf</span><br>
-<small>🤙 Fale com a equipe: <a href="https://wa.me/5541998964679" target="_blank" rel="noopener">WhatsApp (41) 99896-4679</a></small>
-</div></div>
-
-<p style="font-size:.78rem;color:#777;margin-top:.8rem">É parceiro e quer seu benefício aqui? Escreva para <a href="mailto:asf.surffeminino@gmail.com">asf.surffeminino@gmail.com</a>.</p>
+<section class="card" id="parcerias-oficiais" aria-labelledby="parcerias-oficiais-title">
+<h2 id="parcerias-oficiais-title">🎁 Parcerias e benefícios ASF</h2>
+<div class="official-languages">
+<section class="official-language" lang="pt-BR" aria-labelledby="official-pt">
+<h3 id="official-pt">Português</h3>
+<p>Consulte as parcerias publicadas e as condições vigentes para usar a carteirinha nas páginas oficiais da ASF.</p>
+<ul>
+<li><a href="https://asf.surf/parcerias/" hreflang="pt-BR">Ver parcerias ASF</a></li>
+<li><a href="https://asf.surf/beneficios/" hreflang="pt-BR">Ver benefícios da carteirinha</a></li>
+</ul>
+</section>
+<section class="official-language" lang="en" aria-labelledby="official-en">
+<h3 id="official-en">English</h3>
+<p>Find published ASF partnerships and check the current membership card terms on the official ASF website.</p>
+<ul>
+<li><a href="https://asf.surf/parcerias/en/" hreflang="en">Explore ASF partnerships</a></li>
+<li><a href="https://asf.surf/beneficios/en/" hreflang="en">View membership card benefits</a></li>
+</ul>
+</section>
 </div>
+<p class="official-contact">Contato para parcerias / <span lang="en">Partnership inquiries:</span> <a href="mailto:asf.surffeminino@gmail.com">asf.surffeminino@gmail.com</a>.</p>
+</section>
 
 <div class="card"><h2>🔍 Encontre sua dupla de surf</h2>
 <label for="busca">Buscar por nome</label><input id="busca" type="search" placeholder="Digite um nome..." oninput="filtra()" aria-label="Buscar parceira por nome">

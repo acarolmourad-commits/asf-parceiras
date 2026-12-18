@@ -1,0 +1,19 @@
+name: Official partnership links
+
+on:
+  pull_request:
+    paths:
+      - 'index.html'
+      - 'tests/test_official_partnership_links.py'
+      - '.github/workflows/official-partnership-links.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  official-links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check native PT and EN destinations
+        run: python3 -B -m unittest discover -s tests -p 'test_official_partnership_links.py' -v
