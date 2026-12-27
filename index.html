@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ASF Parceiras — ASF</title>
-<meta name="description" content="Encontre parceiras de surf por nível, praia e horário. Agenda de sessões em grupo, checklist pré-surf e dicas para nunca surfar sozinha.">
+<meta name="description" content="Demonstração de planejamento de surf em dupla, com perfis e sessões fictícios, filtros e checklist local. Não organiza encontros reais.">
 <meta property="og:title" content="ASF Parceiras">
-<meta property="og:description" content="Encontre sua dupla de surf: por nível, praia e horário.">
+<meta property="og:description" content="Demonstração de planejamento de surf em dupla. Perfis e sessões fictícios, sem reservas ou notificações.">
 <meta property="og:type" content="website">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://parceiras.asf.surf/">
@@ -14,7 +14,7 @@
 <meta property="og:locale" content="pt_BR">
 <meta name="theme-color" content="#ff4d8d">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"ASF Parceiras","url":"https://parceiras.asf.surf/","applicationCategory":"SportsApplication","operatingSystem":"Web","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"},"description":"Encontre parceiras de surf por nível, praia e horário. Agenda de sessões em grupo e checklist pré-surf.","creator":{"@type":"Organization","name":"ASF — Associação de Surf Feminino","url":"https://acarolmourad-commits.github.io/"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"ASF Parceiras","url":"https://parceiras.asf.surf/","applicationCategory":"SportsApplication","operatingSystem":"Web","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"},"description":"Demonstração de planejamento de surf em dupla com exemplos fictícios e checklist pré-surf. Não organiza encontros nem reservas.","creator":{"@type":"Organization","name":"ASF — Associação de Surf Feminino","url":"https://acarolmourad-commits.github.io/"}}
 </script>
 <style>
 :root{--rosa:#ff4d8d;--roxo:#7b2ff7;--areia:#fff5ec;--mar:#00c2cb}
@@ -31,7 +31,7 @@ main{max-width:760px;margin:1.5rem auto;padding:0 1rem}
 button{background:linear-gradient(90deg,var(--rosa),var(--roxo));color:#fff;border:none;padding:.6rem 1.2rem;border-radius:24px;font-size:1rem;cursor:pointer}
 button:hover{opacity:.9}
 input,select,textarea{padding:.5rem;border:1px solid #ddd;border-radius:10px;width:100%;margin:.3rem 0;font-size:1rem}
-.xp{position:fixed;bottom:1rem;right:1rem;background:#fff;border:2px solid var(--rosa);border-radius:24px;padding:.4rem 1rem;font-weight:bold;color:var(--roxo);box-shadow:0 4px 12px #0002}
+.xp{position:static;width:fit-content;margin:1rem auto;background:#fff;border:2px solid var(--rosa);border-radius:24px;padding:.4rem 1rem;font-weight:bold;color:var(--roxo);box-shadow:0 4px 12px #0002}
 footer{text-align:center;padding:2rem;font-size:.8rem;color:#888}
 .passos{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem}
 .passo{background:var(--areia);border-radius:12px;padding:.9rem;text-align:center}
@@ -45,7 +45,10 @@ footer{text-align:center;padding:2rem;font-size:.8rem;color:#888}
 .parceira{display:flex;align-items:center;gap:.7rem;padding:.5rem 0;border-bottom:1px dashed #eee}
 .avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--rosa),var(--roxo));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold;flex-shrink:0}
 .sessao{display:flex;justify-content:space-between;align-items:center;background:var(--areia);border-radius:10px;padding:.6rem .8rem;margin:.4rem 0;flex-wrap:wrap;gap:.4rem}
-.sessao button{padding:.3rem .8rem;font-size:.8rem}
+.sessao button{padding:.3rem .8rem;font-size:.9rem;min-height:44px}
+.sessao button:focus{outline:3px solid #005e70;outline-offset:3px}
+.sessao button span,button[onclick="add()"] span{display:block}
+.parceira{overflow-wrap:anywhere}
 .check label{display:flex;align-items:center;gap:.5rem;padding:.3rem 0;cursor:pointer}
 .check input{width:auto;margin:0}
 details{border:1px solid #eee;border-radius:10px;padding:.6rem .8rem;margin:.4rem 0}
@@ -72,23 +75,26 @@ details p{margin-top:.4rem;font-size:.9rem;color:#555}
 <script src="https://asf.surf/asf-standard.js?v=20261209" defer></script>
 </head>
 <body class="asf-standard" data-asf-layout="app" data-asf-theme="20261209" data-asf-app="parceiras">
-<header><h1>👯‍♀️ ASF Parceiras</h1><p>Encontre parceiras de surf por nível, praia e horário</p></header>
+<header><h1>👯‍♀️ ASF Parceiras</h1><p>Simule o planejamento de surf em dupla por nível, praia e horário</p></header>
 
 <main>
+
+<section class="card" aria-labelledby="demo-title" style="border-left:4px solid #0b7285"><h2 id="demo-title">Demonstração: não organiza encontros reais</h2><p>Os perfis, horários e vagas são exemplos fictícios. O que você adicionar ou simular fica apenas neste navegador: nenhuma pessoa é avisada e nenhuma vaga é reservada. Não insira dados pessoais. Combine qualquer saída diretamente com sua dupla e confirme as condições do mar antes de ir.</p><p lang="en" style="margin-top:.65rem">Demo only. Profiles, times and spots are fictional. Actions stay in this browser. Nobody is notified and no spot is reserved. Do not enter personal information. Confirm plans with your surf partner and check sea conditions before going.</p></section>
 
 <div class="card"><h2>🧭 Como funciona</h2>
 <div class="passos">
 <div class="passo"><b>1</b>Escolha seu nível e sua praia nos filtros</div>
-<div class="passo"><b>2</b>Veja quem está procurando dupla</div>
-<div class="passo"><b>3</b>Entre na lista ou confirme uma sessão</div>
-<div class="passo"><b>4</b>Surfe acompanhada e ganhe XP 🌊</div>
+<div class="passo"><b>2</b>Explore perfis fictícios</div>
+<div class="passo"><b>3</b>Adicione um exemplo ou simule presença</div>
+<div class="passo"><b>4</b>Combine encontros reais diretamente, fora do app</div>
 </div></div>
 
-<div class="card"><h2>📊 Nossa comunidade</h2>
+<div class="card"><h2>📊 Dados da demonstração</h2>
+<div class="xp" role="status">⭐ XP local: <span id="xp">0</span></div>
 <div class="stats">
-<div class="stat"><b id="stParc">0</b><span>parceiras ativas</span></div>
-<div class="stat"><b id="stSess">0</b><span>sessões agendadas</span></div>
-<div class="stat"><b id="stPraias">5</b><span>praias cobertas</span></div>
+<div class="stat"><b id="stParc">0</b><span>perfis de exemplo</span></div>
+<div class="stat"><b id="stSess">0</b><span>sessões fictícias</span></div>
+<div class="stat"><b id="stPraias">5</b><span>praias nos exemplos</span></div>
 </div></div>
 
 
@@ -115,19 +121,19 @@ details p{margin-top:.4rem;font-size:.9rem;color:#555}
 <p class="official-contact">Contato para parcerias / <span lang="en">Partnership inquiries:</span> <a href="mailto:asf.surffeminino@gmail.com">asf.surffeminino@gmail.com</a>.</p>
 </section>
 
-<div class="card"><h2>🔍 Encontre sua dupla de surf</h2>
-<label for="busca">Buscar por nome</label><input id="busca" type="search" placeholder="Digite um nome..." oninput="filtra()" aria-label="Buscar parceira por nome">
+<div class="card"><h2>🔍 Explore os perfis de exemplo</h2>
+<label for="busca">Buscar por nome</label><input id="busca" type="search" placeholder="Digite um apelido de exemplo..." oninput="filtra()" aria-label="Buscar perfil de exemplo por nome">
 <label for="nv">Seu nível</label><select id="nv" onchange="filtra()"><option value="">Todos</option><option>Iniciante</option><option>Intermediária</option><option>Avançada</option></select>
 <label for="p">Praia</label><select id="p" onchange="filtra()"><option value="">Todas</option><option>Praia Grande</option><option>Toninhas</option><option>Maresias</option><option>Camburi</option><option>Juquehy</option></select>
 <label for="per">Período</label><select id="per" onchange="filtra()"><option value="">Qualquer</option><option>Manhã</option><option>Tarde</option><option>Fim de semana</option></select>
 </div>
 
-<div class="card"><h2>🌊 Surfistas procurando dupla</h2><div id="lista"></div>
-<button onclick="add()" style="margin-top:.6rem">Me adicionar à lista (+10 XP)</button></div>
+<div class="card"><h2>🌊 Perfis fictícios e exemplos locais</h2><div id="lista"></div>
+<button onclick="add()" style="margin-top:.6rem">Adicionar exemplo local (+10 XP local)<span lang="en">Add a local example</span></button></div>
 
-<div class="card"><h2>📅 Sessões em grupo desta semana</h2>
-<div id="sessoes"></div>
-<p style="font-size:.8rem;color:#777;margin-top:.4rem">Confirmar presença rende +5 XP e ajuda outras surfistas a não irem sozinhas.</p></div>
+<div class="card"><h2>📅 Exemplos de sessões em grupo</h2>
+<p id="demo-note">Simulação local. Não reserva vaga nem avisa ninguém.<br><span lang="en">Local demo. No spot is reserved and nobody is notified.</span></p>
+<div id="sessoes" tabindex="-1"></div></div>
 
 <div class="card check"><h2>✅ Checklist pré-surf</h2>
 <label><input type="checkbox" onchange="checklist()"> Verifiquei a previsão das ondas e do vento</label>
@@ -136,19 +142,18 @@ details p{margin-top:.4rem;font-size:.9rem;color:#555}
 <label><input type="checkbox" onchange="checklist()"> Prancha e leash em bom estado</label>
 <label><input type="checkbox" onchange="checklist()"> Sei onde fica o posto de salva-vidas</label>
 <div class="progresso" aria-hidden="true"><div id="barra"></div></div>
-<p style="font-size:.8rem;color:#777;margin-top:.3rem" id="checkMsg">Complete o checklist e ganhe +5 XP.</p></div>
+<p style="font-size:.8rem;color:#777;margin-top:.3rem" id="checkMsg">Complete o checklist e ganhe +5 XP local.</p></div>
 
 <div class="card"><h2>❓ Perguntas frequentes</h2>
-<details><summary>Preciso ter prancha própria?</summary><p>Não! Muitas parceiras combinam de revezar ou alugar perto da praia. Combine com sua dupla antes de sair.</p></details>
+<details><summary>Preciso ter prancha própria?</summary><p>Não necessariamente. Confirme diretamente com sua dupla ou com uma escola o equipamento necessário; os perfis de exemplo do app não oferecem aluguel nem encontros.</p></details>
 <details><summary>Por que surfar acompanhada?</summary><p>Segurança em primeiro lugar: correntezas, cansaço e imprevistos ficam muito mais fáceis com alguém por perto. Veja o <a href="https://seguranca.asf.surf/">ASF Segurança</a>.</p></details>
-<details><summary>Como ganho XP?</summary><p>Entrar na lista (+10), confirmar sessão (+5), completar o checklist (+5). Seu XP aparece no <a href="https://ranking.asf.surf/">ASF Ranking</a>.</p></details>
-<details><summary>Minha praia não está na lista. E agora?</summary><p>Adicione-se mesmo assim escolhendo a praia mais próxima e peça para incluirmos a sua na <a href="https://comunidade.asf.surf/">Comunidade</a>.</p></details>
+<details><summary>Como ganho XP?</summary><p>Adicionar exemplo (+10), simular presença (+5) ou completar o checklist (+5) rende XP local. Os pontos desta demonstração não são sincronizados com o <a href="https://ranking.asf.surf/">ASF Ranking</a>.</p></details>
+<details><summary>Minha praia não está na lista. E agora?</summary><p>As praias são reais. Os horários e as vagas são fictícios. Conheça a <a href="https://comunidade.asf.surf/">Comunidade</a> e confirme qualquer encontro diretamente com pessoas conhecidas.</p></details>
 </div>
 
 <div class="card"><p>Nunca surfe sozinha — veja <a href='https://seguranca.asf.surf/'>ASF Segurança</a>. Vai de carona? <a href='https://carona.asf.surf/'>ASF Carona</a>.</p></div>
-<div class="card"><h2>🌐 Ecossistema ASF</h2><p>Este app faz parte da constelação ASF — Associação de Surf Feminino. Ganhe XP aqui e veja seu progresso no <a href="https://ranking.asf.surf/">ASF Ranking</a>.</p></div>
+<div class="card"><h2>🌐 Ecossistema ASF</h2><p>Este app faz parte da constelação ASF — Associação de Surf Feminino. O XP aqui é local; conheça também o <a href="https://ranking.asf.surf/">ASF Ranking</a>, que é separado.</p></div>
 </main>
-<div class="xp" role="status">⭐ XP: <span id="xp">0</span></div>
 <footer>ASF — Associação de Surf Feminino · Feito com 🌊 e 💜 · <a href="https://asf.surf/">hub</a></footer>
 <script>
 const XP=()=>parseInt(localStorage.getItem('asf_xp')||'0');
@@ -158,19 +163,23 @@ const seed=[{n:'Bia',nv:'Iniciante',p:'Praia Grande',h:'sáb 7h',per:'Fim de sem
 function lista(){return JSON.parse(localStorage.getItem('asf_parc')||'null')||seed;}
 window.filtra=()=>{const nv=document.getElementById('nv').value,p=document.getElementById('p').value,per=document.getElementById('per').value,b=(document.getElementById('busca').value||'').toLowerCase();
 const l=lista().filter(x=>(!nv||x.nv===nv)&&(!p||x.p===p)&&(!per||x.per===per)&&(!b||x.n.toLowerCase().includes(b)));
-document.getElementById('lista').innerHTML=l.length?l.map(x=>`<div class="parceira"><div class="avatar">${x.n[0]}</div><div><b>${x.n}</b><span class="badge ${x.nv}">${x.nv}</span><br><small>📍 ${x.p} · 🕒 ${x.h}</small></div></div>`).join(''):'Ninguém com esse filtro... seja a primeira! 💗';
+document.getElementById('lista').innerHTML=l.length?l.map(x=>`<div class="parceira"><div class="avatar">${x.n[0]}</div><div><b>${x.n}</b><span class="badge ${x.nv}">${x.nv}</span><br><small>📍 ${x.p} · 🕒 ${x.h}</small></div></div>`).join(''):'Nenhum exemplo com esse filtro.';
 document.getElementById('stParc').textContent=lista().length;};
-window.add=()=>{const n=prompt('Seu nome/apelido:');if(!n)return;const l=lista();const nv=document.getElementById('nv').value||'Iniciante';const p=document.getElementById('p').value||'Praia Grande';
+window.add=()=>{const n=prompt('Use um apelido fictício, sem dados pessoais.\nUse a fictional nickname. Do not enter personal information.');if(!n)return;const l=lista();const nv=document.getElementById('nv').value||'Iniciante';const p=document.getElementById('p').value||'Praia Grande';
 l.unshift({n,nv,p,h:'a combinar',per:'Fim de semana'});localStorage.setItem('asf_parc',JSON.stringify(l));filtra();addXP(10);};
 const sessoesSeed=[{dia:'Sábado 7h',praia:'Praia Grande',tema:'Todas juntas — treino de remada',vagas:6},{dia:'Domingo 8h',praia:'Juquehy',tema:'Iniciantes — primeiras ondas',vagas:4},{dia:'Sexta 6h30',praia:'Maresias',tema:'Avançadas — outside',vagas:3}];
 function sessoes(){return JSON.parse(localStorage.getItem('asf_sess')||'null')||sessoesSeed;}
-function renderSess(){const s=sessoes();document.getElementById('sessoes').innerHTML=s.map((x,i)=>`<div class="sessao"><div><b>${x.dia}</b> · ${x.praia}<br><small>${x.tema} · ${x.vagas>0?x.vagas+' vagas':'lotada'}</small></div><button onclick="confirma(${i})" ${x.vagas<=0?'disabled':''}>Confirmar (+5 XP)</button></div>`).join('');
+function renderSess(){const s=sessoes();document.getElementById('sessoes').innerHTML=s.map((x,i)=>`<div class="sessao"><div><b>${x.dia}</b> · ${x.praia}<br><small>${x.tema} · ${x.vagas>0?x.vagas+' vagas fictícias':'exemplo sem vagas'}</small></div><button aria-describedby="demo-note" onclick="confirma(${i})" ${x.vagas<=0?'disabled':''}>Simular presença (+5 XP local)<span lang="en">Simulate attendance</span></button></div>`).join('');
 document.getElementById('stSess').textContent=s.length;}
-window.confirma=i=>{const s=sessoes();if(s[i].vagas>0){s[i].vagas--;localStorage.setItem('asf_sess',JSON.stringify(s));renderSess();addXP(5);alert('Presença confirmada! Nos vemos no pico 🌊');}};
+window.confirma=i=>{const s=sessoes();if(s[i].vagas>0){s[i].vagas--;localStorage.setItem('asf_sess',JSON.stringify(s));renderSess();addXP(5);alert('Simulação salva neste navegador. Nenhuma vaga reservada e ninguém foi avisado.\nSaved in this browser only. No spot was reserved and nobody was notified.');
+const group=document.getElementById('sessoes');
+const buttons=group.querySelectorAll?.('button');
+if(buttons) ([buttons[i],...buttons].find(b=>b && !b.disabled)||group).focus();
+}};
 let checkFeito=localStorage.getItem('asf_check')==='1';
 window.checklist=()=>{const boxes=[...document.querySelectorAll('.check input')];const ok=boxes.filter(b=>b.checked).length;
 document.getElementById('barra').style.width=(ok/boxes.length*100)+'%';
-if(ok===boxes.length&&!checkFeito){checkFeito=true;localStorage.setItem('asf_check','1');addXP(5);document.getElementById('checkMsg').textContent='Checklist completo! +5 XP 🎉';}};
+if(ok===boxes.length&&!checkFeito){checkFeito=true;localStorage.setItem('asf_check','1');addXP(5);document.getElementById('checkMsg').textContent='Checklist completo! +5 XP local 🎉';}};
 filtra();renderSess();
 </script>
 <footer style="text-align:center;padding:18px 12px;font-size:12px;color:#567;background:transparent">ASF — Associação de Surf Feminino · <a href="https://asf.surf/privacidade.html" style="color:#00A8CC">Privacidade</a> · <a href="https://asf.surf/cookies.html" style="color:#00A8CC">Cookies</a> · <a href="https://asf.surf/termos-de-uso.html" style="color:#00A8CC">Termos</a></footer>
